@@ -5,269 +5,295 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#191b1d">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#181a1c">
+
 <title>Velora</title>
-<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="style.css?v=3">
 <script src="https://unpkg.com/lucide@latest"></script>
+
 </head>
 <body>
 
 <div id="app">
 
-<!-- HOME -->
+<!-- HOME DASHBOARD -->
 
 <section class="screen active" id="home">
 
-  <header class="home-header">
-    <button class="profile">
-      <img src="https://i.pravatar.cc/100?img=12" alt="Profile">
-    </button>
+<header class="home-header">
+  <button class="profile">
+    <img src="https://i.pravatar.cc/100?img=12" alt="Profile">
+  </button>
 
-    <button class="notification">
-      <i data-lucide="bell"></i>
-    </button>
-  </header>
+  <button class="notification">
+    <i data-lucide="bell"></i>
+  </button>
+</header>
 
-  <div class="balance-section">
+<div class="balance-section">
 
-    <div class="balance-content">
-      <p class="balance-label">Total demo balance</p>
+  <div class="balance-content">
 
-      <div class="balance">
-        <span id="balance-main">$ 7,854</span>
-        <span id="balance-decimal">.43</span>
-      </div>
+    <p class="balance-label">Total demo balance</p>
 
-      <div class="balance-actions">
-        <button class="send" data-page="recipients">
-          <i data-lucide="arrow-left-circle"></i>
-          Send
-        </button>
-
-        <button class="request" data-page="recipients">
-          Request
-        </button>
-      </div>
+    <div class="balance">
+      <span id="balance-main">$ 7,854</span>
+      <span id="balance-decimal">.43</span>
     </div>
 
-    <button class="mini-cards" data-page="cards">
-      <span class="mini-card yellow"></span>
-      <span class="mini-card mint"></span>
-      <span class="mini-card blue"></span>
+    <div class="balance-actions">
+
+      <button class="send" data-page="recipients">
+        <i data-lucide="arrow-left-circle"></i>
+        Send
+      </button>
+
+      <button class="request" data-page="recipients">
+        Request
+      </button>
+
+    </div>
+
+  </div>
+
+  <button class="mini-cards" data-page="cards">
+    <span class="mini-card yellow"></span>
+    <span class="mini-card mint"></span>
+    <span class="mini-card blue"></span>
+  </button>
+
+</div>
+
+<div class="spending-panel">
+
+  <div>
+    <p>Spending</p>
+    <strong>$1,385</strong>
+  </div>
+
+  <div class="spending-icons">
+
+    <span class="merchant calendar">31</span>
+    <span class="merchant orange">C</span>
+    <span class="merchant extra">+2</span>
+    <span class="merchant threads">@</span>
+
+    <span class="merchant apple">
+      <i data-lucide="apple"></i>
+    </span>
+
+    <img src="https://i.pravatar.cc/80?img=47" alt="">
+
+  </div>
+
+</div>
+
+<div class="transaction-sheet">
+
+  <div class="sheet-handle"></div>
+
+  <div class="transaction-header">
+
+    <button aria-label="Filter transactions">
+      <i data-lucide="list-filter"></i>
+    </button>
+
+    <h2>Transactions</h2>
+
+    <button aria-label="Search transactions">
+      <i data-lucide="search"></i>
     </button>
 
   </div>
 
-  <div class="spending-panel">
-    <div>
-      <p>Spending</p>
-      <strong>$1,385</strong>
-    </div>
+  <div class="transaction-list">
 
-    <div class="spending-icons">
-      <span class="merchant calendar">31</span>
-      <span class="merchant orange">C</span>
-      <span class="merchant extra">+2</span>
-      <span class="merchant threads">@</span>
+    <div class="transaction">
       <span class="merchant apple">
         <i data-lucide="apple"></i>
+        <b class="dot mint"></b>
       </span>
-      <img src="https://i.pravatar.cc/80?img=47" alt="">
+      <span>Apple</span>
+      <strong>-60 $</strong>
     </div>
+
+    <div class="transaction">
+      <span class="merchant threads">
+        @
+        <b class="dot yellow"></b>
+      </span>
+      <span>Threads</span>
+      <strong>-300 $</strong>
+    </div>
+
+    <div class="transaction">
+      <span class="merchant apple">
+        <i data-lucide="apple"></i>
+        <b class="dot blue"></b>
+      </span>
+      <span>Apple</span>
+      <strong class="positive">2 000 $</strong>
+    </div>
+
+    <div class="transaction">
+      <span class="merchant calendar">
+        31
+        <b class="dot mint"></b>
+      </span>
+      <span>Exoplan</span>
+      <strong>-20 $</strong>
+    </div>
+
+    <div class="transaction">
+      <span class="merchant orange">
+        C
+        <b class="dot mint"></b>
+      </span>
+      <span>Crunchyroll</span>
+      <strong>-140 $</strong>
+    </div>
+
   </div>
 
-  <div class="transaction-sheet">
+</div>
 
-    <div class="sheet-handle"></div>
-
-    <div class="transaction-header">
-      <button>
-        <i data-lucide="list-filter"></i>
-      </button>
-
-      <h2>Transactions</h2>
-
-      <button>
-        <i data-lucide="search"></i>
-      </button>
-    </div>
-
-    <div class="transaction-list">
-
-      <div class="transaction">
-        <span class="merchant apple">
-          <i data-lucide="apple"></i>
-          <b class="dot mint"></b>
-        </span>
-        <span>Apple</span>
-        <strong>-60 $</strong>
-      </div>
-
-      <div class="transaction">
-        <span class="merchant threads">
-          @
-          <b class="dot yellow"></b>
-        </span>
-        <span>Threads</span>
-        <strong>-300 $</strong>
-      </div>
-
-      <div class="transaction">
-        <span class="merchant apple">
-          <i data-lucide="apple"></i>
-          <b class="dot blue"></b>
-        </span>
-        <span>Apple</span>
-        <strong class="positive">2 000 $</strong>
-      </div>
-
-      <div class="transaction">
-        <span class="merchant calendar">
-          31
-          <b class="dot mint"></b>
-        </span>
-        <span>Exoplan</span>
-        <strong>-20 $</strong>
-      </div>
-
-      <div class="transaction">
-        <span class="merchant orange">
-          C
-          <b class="dot mint"></b>
-        </span>
-        <span>Crunchyroll</span>
-        <strong>-140 $</strong>
-      </div>
-
-    </div>
-  </div>
 </section>
 
 <!-- RECIPIENTS -->
 
 <section class="screen" id="recipients">
 
-  <header class="page-header">
-    <h1>Recipients</h1>
-    <button class="white-pill">Add</button>
-  </header>
+<header class="page-header">
+  <h1>Recipients</h1>
+  <button class="white-pill">Add</button>
+</header>
 
-  <div class="recipient-grid">
+<div class="recipient-grid">
 
-    <button class="recipient" data-person="Sarah">
-      <img src="https://i.pravatar.cc/150?img=25" alt="">
-      <strong>Sarah</strong>
-      <small>@sarahsdesi...</small>
-    </button>
+  <button class="recipient" data-person="Sarah">
+    <img src="https://i.pravatar.cc/150?img=25" alt="">
+    <strong>Sarah</strong>
+    <small>@sarahsdesi...</small>
+  </button>
 
-    <button class="recipient" data-person="Pavlo">
-      <img src="https://i.pravatar.cc/150?img=11" alt="">
-      <strong>Pavlo</strong>
-      <small>@designwitha...</small>
-    </button>
+  <button class="recipient" data-person="Pavlo">
+    <img src="https://i.pravatar.cc/150?img=11" alt="">
+    <strong>Pavlo</strong>
+    <small>@designwitha...</small>
+  </button>
 
-    <button class="recipient" data-person="Jordan">
-      <img src="https://i.pravatar.cc/150?img=13" alt="">
-      <strong>Jordan</strong>
-      <small>@jordan.creat...</small>
-    </button>
+  <button class="recipient" data-person="Jordan">
+    <img src="https://i.pravatar.cc/150?img=13" alt="">
+    <strong>Jordan</strong>
+    <small>@jordan.creat...</small>
+  </button>
 
-    <button class="recipient" data-person="Chris">
-      <img src="https://i.pravatar.cc/150?img=60" alt="">
-      <strong>Chris</strong>
-      <small>@chrisgraph...</small>
-    </button>
+  <button class="recipient" data-person="Chris">
+    <img src="https://i.pravatar.cc/150?img=60" alt="">
+    <strong>Chris</strong>
+    <small>@chrisgraph...</small>
+  </button>
 
-    <button class="recipient" data-person="Emily">
-      <img src="https://i.pravatar.cc/150?img=44" alt="">
-      <strong>Emily</strong>
-      <small>@emilyartis...</small>
-    </button>
+  <button class="recipient" data-person="Emily">
+    <img src="https://i.pravatar.cc/150?img=44" alt="">
+    <strong>Emily</strong>
+    <small>@emilyartis...</small>
+  </button>
 
-    <button class="recipient" data-person="Taylor">
-      <img src="https://i.pravatar.cc/150?img=32" alt="">
-      <strong>Taylor</strong>
-      <small>@taylorcrea...</small>
-    </button>
+  <button class="recipient" data-person="Taylor">
+    <img src="https://i.pravatar.cc/150?img=32" alt="">
+    <strong>Taylor</strong>
+    <small>@taylorcrea...</small>
+  </button>
 
-  </div>
+</div>
 
-  <div class="recipient-sheet">
+<div class="recipient-sheet">
 
-    <div class="sheet-handle"></div>
+  <div class="sheet-handle"></div>
 
-    <div class="recipient-toolbar">
-      <div class="segmented">
-        <button class="selected">All</button>
-        <button>My accounts</button>
-      </div>
+  <div class="recipient-toolbar">
 
-      <button>
-        <i data-lucide="search"></i>
-      </button>
+    <div class="segmented">
+      <button class="selected">All</button>
+      <button>My accounts</button>
     </div>
 
-    <button class="account-row" data-person="Gigi">
-      <img src="https://i.pravatar.cc/100?img=45" alt="">
-      <strong>Gigi</strong>
-      <span>Account 2983</span>
-    </button>
-
-    <button class="account-row" data-person="Bella">
-      <img src="https://i.pravatar.cc/100?img=47" alt="">
-      <strong>Bella</strong>
-      <span>Account 9283</span>
+    <button aria-label="Search recipients">
+      <i data-lucide="search"></i>
     </button>
 
   </div>
+
+  <button class="account-row" data-person="Gigi">
+    <img src="https://i.pravatar.cc/100?img=45" alt="">
+    <strong>Gigi</strong>
+    <span>Account 2983</span>
+  </button>
+
+  <button class="account-row" data-person="Bella">
+    <img src="https://i.pravatar.cc/100?img=47" alt="">
+    <strong>Bella</strong>
+    <span>Account 9283</span>
+  </button>
+
+</div>
 
 </section>
 
-<!-- CARDS -->
+<!-- DIGITAL CARDS -->
 
 <section class="screen" id="cards">
 
-  <header class="page-header">
-    <h1>Cards</h1>
-    <button class="white-pill">Add</button>
-  </header>
+<header class="page-header">
+  <h1>Cards</h1>
+  <button class="white-pill">Add</button>
+</header>
 
-  <div class="cards-list" id="cards-list"></div>
+<div class="cards-list" id="cards-list"></div>
 
-  <template id="card-template">
-    <div class="card-wrapper">
-      <div class="digital-card">
+<template id="card-template">
 
-        <div class="card-top">
-          <span>Digital card</span>
-          <span class="card-digits"></span>
-        </div>
+  <div class="card-wrapper">
 
-        <div class="card-pattern"></div>
+    <div class="digital-card">
 
-        <div class="card-brand">
-          <span></span>
-          <span></span>
-        </div>
+      <div class="card-top">
+        <span>Digital card</span>
+        <span class="card-digits"></span>
+      </div>
 
-        <div class="card-controls">
-          <button>
-            <i data-lucide="snowflake"></i>
-          </button>
+      <div class="card-pattern"></div>
 
-          <button>
-            <i data-lucide="credit-card"></i>
-            <small>123</small>
-          </button>
+      <div class="card-brand">
+        <span></span>
+        <span></span>
+      </div>
 
-          <button>
-            <i data-lucide="settings"></i>
-          </button>
-        </div>
+      <div class="card-controls">
+
+        <button aria-label="Freeze card">
+          <i data-lucide="snowflake"></i>
+        </button>
+
+        <button aria-label="Card details">
+          <i data-lucide="credit-card"></i>
+          <small>123</small>
+        </button>
+
+        <button aria-label="Card settings">
+          <i data-lucide="settings"></i>
+        </button>
 
       </div>
+
     </div>
-  </template>
+
+  </div>
+
+</template>
 
 </section>
 
@@ -277,21 +303,21 @@
 
   <div class="nav-indicator"></div>
 
-  <button data-page="recipients">
+  <button data-page="recipients" aria-label="Recipients">
     <i data-lucide="users-round"></i>
   </button>
 
-  <button data-page="home" class="selected">
+  <button data-page="home" class="selected" aria-label="Home">
     <i data-lucide="house"></i>
   </button>
 
-  <button data-page="cards">
+  <button data-page="cards" aria-label="Cards">
     <i data-lucide="wallet-cards"></i>
   </button>
 
 </nav>
 
-<!-- PAYMENT -->
+<!-- PAYMENT CALCULATOR -->
 
 <div id="payment-overlay">
 
@@ -333,20 +359,26 @@
       </div>
 
       <div class="number-pad">
+
         <button data-key="1">1</button>
         <button data-key="2">2</button>
         <button data-key="3">3</button>
+
         <button data-key="4">4</button>
         <button data-key="5">5</button>
         <button data-key="6">6</button>
+
         <button data-key="7">7</button>
         <button data-key="8">8</button>
         <button data-key="9">9</button>
+
         <button data-key=".">.</button>
         <button data-key="0">0</button>
-        <button data-key="delete">
+
+        <button data-key="delete" aria-label="Delete">
           <i data-lucide="delete"></i>
         </button>
+
       </div>
 
       <button id="send-button">
@@ -357,21 +389,24 @@
     </div>
 
   </section>
+
 </div>
 
-<!-- DEMO CONFIRMATION -->
+<!-- SIMULATED CONFIRMATION -->
 
 <section id="confirmation">
 
   <div class="confirmation-center">
 
     <svg class="success-check" viewBox="0 0 64 64">
-      <path d="M14 32 L27 47 L51 13"
+      <path
+        d="M14 32 L27 47 L51 13"
         fill="none"
         stroke="white"
         stroke-width="6"
         stroke-linecap="round"
-        stroke-linejoin="round"/>
+        stroke-linejoin="round"
+      />
     </svg>
 
     <h2 id="confirmed-amount">$ 286</h2>
@@ -391,6 +426,7 @@
 
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
+
 </body>
 </html>
