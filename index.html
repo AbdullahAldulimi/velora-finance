@@ -1,432 +1,55 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191b1d">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#181a1c">
-
-<title>Velora</title>
-
-<link rel="stylesheet" href="style.css?v=3">
-<script src="https://unpkg.com/lucide@latest"></script>
-
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Velora • Finance simulator</title>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="script.js?v=4"></script>
 </head>
 <body>
-
-<div id="app">
-
-<!-- HOME DASHBOARD -->
-
-<section class="screen active" id="home">
-
-<header class="home-header">
-  <button class="profile">
-    <img src="https://i.pravatar.cc/100?img=12" alt="Profile">
-  </button>
-
-  <button class="notification">
-    <i data-lucide="bell"></i>
-  </button>
-</header>
-
-<div class="balance-section">
-
-  <div class="balance-content">
-
-    <p class="balance-label">Total demo balance</p>
-
-    <div class="balance">
-      <span id="balance-main">$ 7,854</span>
-      <span id="balance-decimal">.43</span>
-    </div>
-
-    <div class="balance-actions">
-
-      <button class="send" data-page="recipients">
-        <i data-lucide="arrow-left-circle"></i>
-        Send
-      </button>
-
-      <button class="request" data-page="recipients">
-        Request
-      </button>
-
-    </div>
-
-  </div>
-
-  <button class="mini-cards" data-page="cards">
-    <span class="mini-card yellow"></span>
-    <span class="mini-card mint"></span>
-    <span class="mini-card blue"></span>
-  </button>
-
-</div>
-
-<div class="spending-panel">
-
-  <div>
-    <p>Spending</p>
-    <strong>$1,385</strong>
-  </div>
-
-  <div class="spending-icons">
-
-    <span class="merchant calendar">31</span>
-    <span class="merchant orange">C</span>
-    <span class="merchant extra">+2</span>
-    <span class="merchant threads">@</span>
-
-    <span class="merchant apple">
-      <i data-lucide="apple"></i>
-    </span>
-
-    <img src="https://i.pravatar.cc/80?img=47" alt="">
-
-  </div>
-
-</div>
-
-<div class="transaction-sheet">
-
-  <div class="sheet-handle"></div>
-
-  <div class="transaction-header">
-
-    <button aria-label="Filter transactions">
-      <i data-lucide="list-filter"></i>
-    </button>
-
-    <h2>Transactions</h2>
-
-    <button aria-label="Search transactions">
-      <i data-lucide="search"></i>
-    </button>
-
-  </div>
-
-  <div class="transaction-list">
-
-    <div class="transaction">
-      <span class="merchant apple">
-        <i data-lucide="apple"></i>
-        <b class="dot mint"></b>
-      </span>
-      <span>Apple</span>
-      <strong>-60 $</strong>
-    </div>
-
-    <div class="transaction">
-      <span class="merchant threads">
-        @
-        <b class="dot yellow"></b>
-      </span>
-      <span>Threads</span>
-      <strong>-300 $</strong>
-    </div>
-
-    <div class="transaction">
-      <span class="merchant apple">
-        <i data-lucide="apple"></i>
-        <b class="dot blue"></b>
-      </span>
-      <span>Apple</span>
-      <strong class="positive">2 000 $</strong>
-    </div>
-
-    <div class="transaction">
-      <span class="merchant calendar">
-        31
-        <b class="dot mint"></b>
-      </span>
-      <span>Exoplan</span>
-      <strong>-20 $</strong>
-    </div>
-
-    <div class="transaction">
-      <span class="merchant orange">
-        C
-        <b class="dot mint"></b>
-      </span>
-      <span>Crunchyroll</span>
-      <strong>-140 $</strong>
-    </div>
-
-  </div>
-
-</div>
-
-</section>
-
-<!-- RECIPIENTS -->
-
-<section class="screen" id="recipients">
-
-<header class="page-header">
-  <h1>Recipients</h1>
-  <button class="white-pill">Add</button>
-</header>
-
-<div class="recipient-grid">
-
-  <button class="recipient" data-person="Sarah">
-    <img src="https://i.pravatar.cc/150?img=25" alt="">
-    <strong>Sarah</strong>
-    <small>@sarahsdesi...</small>
-  </button>
-
-  <button class="recipient" data-person="Pavlo">
-    <img src="https://i.pravatar.cc/150?img=11" alt="">
-    <strong>Pavlo</strong>
-    <small>@designwitha...</small>
-  </button>
-
-  <button class="recipient" data-person="Jordan">
-    <img src="https://i.pravatar.cc/150?img=13" alt="">
-    <strong>Jordan</strong>
-    <small>@jordan.creat...</small>
-  </button>
-
-  <button class="recipient" data-person="Chris">
-    <img src="https://i.pravatar.cc/150?img=60" alt="">
-    <strong>Chris</strong>
-    <small>@chrisgraph...</small>
-  </button>
-
-  <button class="recipient" data-person="Emily">
-    <img src="https://i.pravatar.cc/150?img=44" alt="">
-    <strong>Emily</strong>
-    <small>@emilyartis...</small>
-  </button>
-
-  <button class="recipient" data-person="Taylor">
-    <img src="https://i.pravatar.cc/150?img=32" alt="">
-    <strong>Taylor</strong>
-    <small>@taylorcrea...</small>
-  </button>
-
-</div>
-
-<div class="recipient-sheet">
-
-  <div class="sheet-handle"></div>
-
-  <div class="recipient-toolbar">
-
-    <div class="segmented">
-      <button class="selected">All</button>
-      <button>My accounts</button>
-    </div>
-
-    <button aria-label="Search recipients">
-      <i data-lucide="search"></i>
-    </button>
-
-  </div>
-
-  <button class="account-row" data-person="Gigi">
-    <img src="https://i.pravatar.cc/100?img=45" alt="">
-    <strong>Gigi</strong>
-    <span>Account 2983</span>
-  </button>
-
-  <button class="account-row" data-person="Bella">
-    <img src="https://i.pravatar.cc/100?img=47" alt="">
-    <strong>Bella</strong>
-    <span>Account 9283</span>
-  </button>
-
-</div>
-
-</section>
-
-<!-- DIGITAL CARDS -->
-
-<section class="screen" id="cards">
-
-<header class="page-header">
-  <h1>Cards</h1>
-  <button class="white-pill">Add</button>
-</header>
-
-<div class="cards-list" id="cards-list"></div>
-
-<template id="card-template">
-
-  <div class="card-wrapper">
-
-    <div class="digital-card">
-
-      <div class="card-top">
-        <span>Digital card</span>
-        <span class="card-digits"></span>
+<main id="app">
+  <div class="demo-tag">VELORA <span>·</span> DEMO</div>
+  <section class="page current" id="home" aria-label="Home">
+    <div class="home-top">
+      <header class="home-header"><button class="profile" aria-label="Profile" data-action="profile"><span class="avatar me">V</span></button><button class="icon-button bell" data-action="notifications" aria-label="Notifications" data-icon="bell"></button></header>
+      <div class="balance-area">
+        <div class="balance-copy"><p class="eyebrow">Total demo balance</p><div class="balance" id="balance" aria-live="polite"></div><div class="quick-actions"><button class="pill light" data-action="send"><span data-icon="send"></span>Send</button><button class="pill dark" data-action="request">Request</button></div></div>
+        <button class="mini-stack" data-page="cards" aria-label="View digital demo cards"><span class="mini yellow"></span><span class="mini mint"></span><span class="mini blue"></span></button>
       </div>
-
-      <div class="card-pattern"></div>
-
-      <div class="card-brand">
-        <span></span>
-        <span></span>
-      </div>
-
-      <div class="card-controls">
-
-        <button aria-label="Freeze card">
-          <i data-lucide="snowflake"></i>
-        </button>
-
-        <button aria-label="Card details">
-          <i data-lucide="credit-card"></i>
-          <small>123</small>
-        </button>
-
-        <button aria-label="Card settings">
-          <i data-lucide="settings"></i>
-        </button>
-
-      </div>
-
+      <button class="spending" data-action="spending"><span><span class="eyebrow">Spending</span><strong id="spending"></strong></span><span class="merchant-cluster" aria-hidden="true"><span class="merchant cal">31</span><span class="merchant orange">C</span><span class="merchant more">+2</span><span class="merchant thread" data-icon="threads"></span><span class="merchant fruit" data-icon="apple"></span><span class="merchant person">S</span></span></button>
     </div>
-
-  </div>
-
-</template>
-
-</section>
-
-<!-- FLOATING NAVIGATION -->
-
-<nav id="navigation">
-
-  <div class="nav-indicator"></div>
-
-  <button data-page="recipients" aria-label="Recipients">
-    <i data-lucide="users-round"></i>
-  </button>
-
-  <button data-page="home" class="selected" aria-label="Home">
-    <i data-lucide="house"></i>
-  </button>
-
-  <button data-page="cards" aria-label="Cards">
-    <i data-lucide="wallet-cards"></i>
-  </button>
-
-</nav>
-
-<!-- PAYMENT CALCULATOR -->
-
-<div id="payment-overlay">
-
-  <div class="payment-back-sheet"></div>
-
-  <section id="payment">
-
-    <div class="sheet-handle"></div>
-
-    <div class="payment-tabs">
-      <button class="selected">Send</button>
-      <button>Request</button>
-    </div>
-
-    <button class="payment-recipient">
-      <span id="recipient-name">Pavlo</span>
-      · 7642 USD
-      <i data-lucide="chevron-down"></i>
-    </button>
-
-    <div class="payment-amount">
-
-      <h2 id="amount">$ 0.00</h2>
-
-      <p>
-        Demo available
-        <strong id="available">$7,854.43</strong>
-      </p>
-
-    </div>
-
-    <div class="calculator">
-
-      <div class="operators">
-        <button data-key="+">+</button>
-        <button data-key="-">−</button>
-        <button data-key="*">×</button>
-        <button data-key="/">÷</button>
-      </div>
-
-      <div class="number-pad">
-
-        <button data-key="1">1</button>
-        <button data-key="2">2</button>
-        <button data-key="3">3</button>
-
-        <button data-key="4">4</button>
-        <button data-key="5">5</button>
-        <button data-key="6">6</button>
-
-        <button data-key="7">7</button>
-        <button data-key="8">8</button>
-        <button data-key="9">9</button>
-
-        <button data-key=".">.</button>
-        <button data-key="0">0</button>
-
-        <button data-key="delete" aria-label="Delete">
-          <i data-lucide="delete"></i>
-        </button>
-
-      </div>
-
-      <button id="send-button">
-        Simulate payment
-        <i data-lucide="arrow-right"></i>
-      </button>
-
-    </div>
-
+    <section class="white-sheet transactions" aria-label="Demo transactions"><div class="handle"></div><header class="sheet-header"><button class="icon-button" data-action="filter" aria-label="Filter transactions" data-icon="filter"></button><h2>Transactions</h2><button class="icon-button" data-action="search-transactions" aria-label="Search transactions" data-icon="search"></button></header><div id="transaction-search" class="inline-search" hidden><input id="search-input" type="search" placeholder="Search transactions" aria-label="Search transactions"></div><div id="filter-summary" class="filter-summary" hidden></div><div class="scroll-list" id="transaction-list"></div></section>
   </section>
-
-</div>
-
-<!-- SIMULATED CONFIRMATION -->
-
-<section id="confirmation">
-
-  <div class="confirmation-center">
-
-    <svg class="success-check" viewBox="0 0 64 64">
-      <path
-        d="M14 32 L27 47 L51 13"
-        fill="none"
-        stroke="white"
-        stroke-width="6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-    </svg>
-
-    <h2 id="confirmed-amount">$ 286</h2>
-
-    <p>
-      Demo transfer to
-      <span id="confirmed-recipient">Pavlo</span>
-    </p>
-
+  <section class="page" id="recipients" aria-label="Recipients" inert>
+    <header class="page-header"><h1>Recipients</h1><button class="pill light" data-action="add-recipient">Add</button></header>
+    <div class="recipient-grid" id="favorites"></div>
+    <section class="white-sheet recipient-sheet"><div class="handle"></div><header class="recipient-toolbar"><div class="segmented" aria-label="Recipient type"><button data-filter="all" class="selected">All</button><button data-filter="accounts">My accounts</button></div><button class="icon-button" data-action="search-recipients" aria-label="Search recipients" data-icon="search"></button></header><div class="scroll-list" id="recipient-list"></div></section>
+  </section>
+  <section class="page" id="cards" aria-label="Cards" inert>
+    <header class="page-header"><h1>Cards</h1><button class="pill light" data-action="add-card">Add</button></header>
+    <div class="cards-list" id="cards-list"></div>
+  </section>
+  <nav id="navigation" aria-label="Main navigation"><span class="nav-indicator"></span><button data-page="recipients" aria-label="Recipients" data-icon="people"></button><button data-page="home" aria-label="Home" data-icon="home" class="selected" aria-current="page"></button><button data-page="cards" aria-label="Cards" data-icon="cards"></button></nav>
+  <div id="payment-overlay" class="overlay" hidden>
+    <div class="back-sheet"></div>
+    <section id="payment" role="dialog" aria-modal="true" aria-label="Demo calculator">
+      <button class="drag-handle" data-action="close-payment" aria-label="Close calculator"><span class="handle"></span></button>
+      <div class="segmented payment-tabs"><button data-mode="send" class="selected">Send</button><button data-mode="request">Request</button></div>
+      <button class="payment-recipient" data-action="choose-card"><span id="payment-recipient"></span><span data-icon="chevron"></span></button>
+      <div class="amount-area"><div id="expression" aria-live="polite"></div><output id="amount">$ 0.00</output><p>Demo available <strong id="available"></strong></p><p id="payment-error" role="status"></p></div>
+      <div class="calculator"><div class="operators" id="operators"></div><div class="number-pad" id="number-pad"></div><button id="payment-action" class="primary" data-action="submit-payment" disabled>Enter an amount</button></div>
+    </section>
   </div>
-
-  <p class="close-hint">Tap anywhere to close</p>
-
-</section>
-
-<div class="demo-label">DEMO</div>
-
-</div>
-
-<script src="script.js?v=3"></script>
-
+  <div id="confirmation" class="confirmation" role="dialog" aria-modal="true" aria-label="Simulation result" hidden>
+    <div class="confirmation-center"><svg class="success-check" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 32 27 46 51 13"/></svg><h2 id="confirmed-amount"></h2><p id="confirmed-message"></p><small>No real money moved.</small></div><button class="close-confirmation" data-action="close-confirmation">Tap to close</button>
+  </div>
+  <div class="modal-layer" id="modal-layer" hidden><section class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="handle"></div><header><h2 id="modal-title"></h2><button class="icon-button" data-action="close-modal" aria-label="Close panel" data-icon="close"></button></header><p class="modal-demo">VELORA · SIMULATION ONLY</p><div id="modal-content"></div></section></div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</main>
+<noscript>Velora is a finance simulator. Enable JavaScript to use the demo.</noscript>
 </body>
 </html>
