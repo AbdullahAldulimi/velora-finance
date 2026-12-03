@@ -1,174 +1,239 @@
 
+const $ = selector => document.querySelector(selector);
+const $$ = selector => document.querySelectorAll(selector);
 
-const screens = document.querySelectorAll(".screen");
-const amountDisplay = document.getElementById("amount");
-
+let currentPage = "home";
+let recipient = "Pavlo";
 let amount = "0";
+let balance = 7854.43;
 let previous = null;
 let operator = null;
 let replaceAmount = false;
-let selectedRecipient = null;
-let balance = 7854.43;
+let paymentMode = "Send";
 
-const recipients = [
-  { name: "Alex", color: "#e8dba4" },
-  { name: "James", color: "#b9dcca" },
-  { name: "Sarah", color: "#b6c7ec" },
-  { name: "Daniel", color: "#d6c2e8" },
-  { name: "Emma", color: "#ebc4b6" },
-  { name: "Adam", color: "#c9d6aa" },
-  { name: "Olivia", color: "#e7d2bc" },
-  { name: "Michael", color: "#b8d6dd" }
-];
+const money = value => Number(value).toLocaleString("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
 
-function showScreen(id) {
-  screens.forEach(screen => {
-    screen.classList.toggle("active", screen.id === id);
-  });
-}
+// INITIALISE ICONS
 
-function vibrate() {
-  if (navigator.vibrate) {
-    navigator.vibrate(10);
+function refreshIcons() {
+  if (window.lucide) {
+    lucide.createIcons();
   }
 }
 
-function formatMoney(value) {
-  return Number(value).toLocaleString("en-AU", {
-    style: "currency",
-    currency: "AUD"
+// NAVIGATION
+
+const pages = ["recipients", "home", "cards"];
+
+function navigate(page) {
+  if (!pages.includes(page)) return;
+
+  currentPage = page;
+
+  $$(".screen").forEach(screen => {
+    screen.classList.toggle("active", screen.id === page);
   });
+
+  $$("#navigation button").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      button.dataset.page === page
+    );
+  });
+
+  $(".nav-indicator").style.transform =
+    `translateX(${pages.indexOf(page) * 100}%)`;
 }
 
-document.querySelectorAll("[data-screen]").forEach(button => {
+$$("[data-page]").forEach(button => {
   button.addEventListener("click", () => {
-    vibrate();
-    showScreen(button.dataset.screen);
+    if (button.classList.contains("send")) {
+      paymentMode = "Send";
+    }
+
+    if (button.classList.contains("request")) {
+      paymentMode = "Request";
+    }
+
+    navigate(button.dataset.page);
   });
 });
 
-// RECIPIENTS
+// DIGITAL CARDS
 
-const grid = document.getElementById("recipient-grid");
-const list = document.getElementById("recipient-list");
+const cards = [
+  { color: "yellow", digits: "7642" },
+  { color: "mint", digits: "9283" },
+  { color: "blue", digits: "3413" }
+];
 
-recipients.forEach(person => {
-  const button = document.createElement("button");
-  button.className = "recipient";
+cards.forEach(card => {
+  const template = $("#card-template");
+  const fragment = template.content.cloneNode(true);
 
-  const avatar = document.createElement("div");
-  avatar.className = "avatar";
-  avatar.style.background = person.color;
-  avatar.textContent = person.name[0];
+  const element = fragment.querySelector(".digital-card");
 
-  const name = document.createElement("span");
-  name.textContent = person.name;
+  element.classList.add(card.color);
 
-  button.append(avatar, name);
+  fragment.querySelector(".card-digits").textContent =
+    "•••• " + card.digits;
 
-  button.addEventListener("click", () => {
-    openPayment(person);
-  });
-
-  grid.appendChild(button);
+  $("#cards-list").appendChild(fragment);
 });
 
-recipients.slice(0, 4).forEach(person => {
-  const row = document.createElement("button");
-  row.className = "recipient-row";
-
-  const avatar = document.createElement("div");
-  avatar.className = "avatar";
-  avatar.style.background = person.color;
-  avatar.textContent = person.name[0];
-
-  const name = document.createElement("span");
-  name.textContent = person.name;
-
-  row.append(avatar, name);
-
-  row.addEventListener("click", () => {
-    openPayment(person);
+$$(".digital-card").forEach(card => {
+  card.addEventListener("click", () => {
+    card.animate([
+      { transform: "scale(1)" },
+      { transform: "scale(.97)" },
+      { transform: "scale(1)" }
+    ], {
+      duration: 350,
+      easing: "cubic-bezier(.22,1,.36,1)"
+    });
   });
 
-  list.appendChild(row);
+  const freeze = card.querySelector(".card-controls button");
+
+  freeze.addEventListener("click", event => {
+    event.stopPropagation();
+
+    const frozen = card.classList.toggle("frozen");
+
+    card.style.filter = frozen
+      ? "saturate(.2)"
+      : "none";
+
+    freeze.style.background = frozen
+      ? "#ffffff55"
+      : "";
+  });
 });
 
-function openPayment(person) {
-  selectedRecipient = person;
+// PAYMENT SHEET
+
+function openPayment(name) {
+  recipient = name;
   amount = "0";
   previous = null;
   operator = null;
   replaceAmount = false;
 
-  document.getElementById("recipient-name")
-    .textContent = "To " + person.name;
+  $("#recipient-name").textContent = name;
+  $("#available").textContent = "$" + money(balance);
 
-  document.querySelector(".amount-area p")
-    .textContent = "Demo balance: " + formatMoney(balance);
-
+  updatePaymentTabs();
   updateAmount();
-  vibrate();
-  showScreen("payment");
+
+  $("#payment-overlay").classList.add("active");
 }
+
+function closePayment() {
+  $("#payment-overlay").classList.remove("active");
+}
+
+$$("[data-person]").forEach(button => {
+  button.addEventListener("click", () => {
+    openPayment(button.dataset.person);
+  });
+});
+
+$("#payment-overlay").addEventListener("click", event => {
+  if (event.target === $("#payment-overlay")) {
+    closePayment();
+  }
+});
+
+function updatePaymentTabs() {
+  $$(".payment-tabs button").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      button.textContent.trim() === paymentMode
+    );
+  });
+
+  $("#send-button").innerHTML =
+    paymentMode === "Send"
+      ? 'Simulate payment <i data-lucide="arrow-right"></i>'
+      : 'Simulate request <i data-lucide="arrow-right"></i>';
+
+  refreshIcons();
+}
+
+$$(".payment-tabs button").forEach(button => {
+  button.addEventListener("click", () => {
+    paymentMode = button.textContent.trim();
+    updatePaymentTabs();
+    updateAmount();
+  });
+});
 
 // CALCULATOR
 
 function updateAmount() {
-  const parts = amount.split(".");
-  const whole = Number(parts[0] || 0)
-    .toLocaleString("en-AU");
+  const display = $("#amount");
+  const value = Number(amount);
 
-  amountDisplay.textContent =
-    "$" + whole +
-    (parts.length > 1 ? "." + parts[1] : "");
+  let formatted;
 
-  document.getElementById("send-button").disabled =
-    Number(amount) <= 0 ||
-    Number(amount) > balance;
+  if (amount === "0") {
+    formatted = "0.00";
+  } else {
+    const parts = amount.split(".");
+
+    formatted = Number(parts[0]).toLocaleString("en-US");
+
+    if (parts.length > 1) {
+      formatted += "." + parts[1];
+    }
+  }
+
+  display.textContent = "$ " + formatted;
+  display.classList.toggle("entered", value > 0);
+
+  const invalid =
+    !Number.isFinite(value) ||
+    value <= 0 ||
+    (paymentMode === "Send" && value > balance);
+
+  $("#send-button").disabled = invalid;
+
+  $("#send-button").style.display =
+    value > 0 ? "flex" : "none";
 }
 
 function calculate() {
-  if (previous === null || !operator) return;
+  if (previous === null || operator === null) return;
 
-  const current = Number(amount);
-  let result = current;
+  const value = Number(amount);
+  let result = value;
 
-  switch (operator) {
-    case "+":
-      result = previous + current;
-      break;
-    case "-":
-      result = previous - current;
-      break;
-    case "*":
-      result = previous * current;
-      break;
-    case "/":
-      if (current === 0) {
-        amount = "0";
-        previous = null;
-        operator = null;
-        return;
-      }
-      result = previous / current;
-      break;
+  if (operator === "+") result = previous + value;
+  if (operator === "-") result = previous - value;
+  if (operator === "*") result = previous * value;
+
+  if (operator === "/") {
+    result = value === 0 ? 0 : previous / value;
   }
 
-  amount = String(
-    Math.max(0, Math.min(99999999,
-      Math.round(result * 100) / 100))
+  result = Math.max(
+    0,
+    Math.min(99999999, result)
   );
+
+  amount = String(Math.round(result * 100) / 100);
 
   previous = null;
   operator = null;
+  replaceAmount = false;
 }
 
-document.querySelectorAll("[data-key]").forEach(button => {
+$$("[data-key]").forEach(button => {
   button.addEventListener("click", () => {
     const key = button.dataset.key;
-
-    vibrate();
 
     if (["+", "-", "*", "/"].includes(key)) {
       if (previous !== null && !replaceAmount) {
@@ -196,6 +261,7 @@ document.querySelectorAll("[data-key]").forEach(button => {
       if (replaceAmount || amount === "0") {
         amount = key;
         replaceAmount = false;
+
       } else {
         const decimals = amount.split(".")[1];
 
@@ -212,89 +278,99 @@ document.querySelectorAll("[data-key]").forEach(button => {
   });
 });
 
-amountDisplay.addEventListener("click", () => {
+$("#amount").addEventListener("click", () => {
   calculate();
   updateAmount();
 });
 
-// SIMULATED PAYMENT
+// UPDATE DEMO BALANCE
 
-document.getElementById("send-button")
-  .addEventListener("click", () => {
+function updateBalance() {
+  const parts = money(balance).split(".");
 
-    if (previous !== null) {
-      calculate();
-    }
+  $("#balance-main").textContent = "$ " + parts[0];
+  $("#balance-decimal").textContent = "." + parts[1];
+  $("#available").textContent = "$" + money(balance);
+}
 
-    const value = Number(amount);
+// SIMULATED CONFIRMATION
 
-    if (
-      !selectedRecipient ||
-      !Number.isFinite(value) ||
-      value <= 0 ||
-      value > balance
-    ) return;
+$("#send-button").addEventListener("click", () => {
+  calculate();
 
+  const value = Number(amount);
+
+  if (!Number.isFinite(value) || value <= 0) return;
+
+  if (paymentMode === "Send" && value > balance) {
+    return;
+  }
+
+  if (paymentMode === "Send") {
     balance = Math.round((balance - value) * 100) / 100;
+    updateBalance();
+  }
 
-    document.getElementById("confirmed-amount")
-      .textContent = formatMoney(value);
+  $("#confirmed-amount").textContent =
+    "$ " + value.toLocaleString("en-US", {
+      maximumFractionDigits: 2
+    });
 
-    vibrate();
-    showScreen("confirmation");
-  });
+  const message = $(".confirmation-center p");
 
-document.getElementById("done-button")
-  .addEventListener("click", () => {
-    amount = "0";
-    updateAmount();
-    showScreen("recipients");
-  });
+  message.textContent =
+    paymentMode === "Send"
+      ? "Demo transfer to " + recipient
+      : "Demo request to " + recipient;
 
-// SWIPE NAVIGATION
+  $("#confirmation").classList.add("active");
+
+  closePayment();
+});
+
+$("#confirmation").addEventListener("click", () => {
+  $("#confirmation").classList.remove("active");
+
+  amount = "0";
+  updateAmount();
+
+  navigate("home");
+});
+
+// SWIPE TO DISMISS PAYMENT
 
 let startX = 0;
 let startY = 0;
 
-document.addEventListener("touchstart", event => {
+$("#payment").addEventListener("touchstart", event => {
   startX = event.touches[0].clientX;
   startY = event.touches[0].clientY;
 }, { passive: true });
 
-document.addEventListener("touchend", event => {
+$("#payment").addEventListener("touchend", event => {
   const dx = event.changedTouches[0].clientX - startX;
   const dy = event.changedTouches[0].clientY - startY;
 
-  const active = document.querySelector(".screen.active");
-
-  if (!active) return;
-
-  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 80) {
-    if (active.id === "cards" && dx < 0) {
-      showScreen("recipients");
-    } else if (active.id === "recipients" && dx > 0) {
-      showScreen("cards");
-    }
-  }
-
-  if (active.id === "payment" && dy > 130) {
-    showScreen("recipients");
+  if (dy > 100 && Math.abs(dy) > Math.abs(dx)) {
+    closePayment();
   }
 }, { passive: true });
 
-// CARD PRESS ANIMATION
+// RECIPIENT FILTER
 
-document.querySelectorAll(".digital-card").forEach(card => {
-  card.addEventListener("click", () => {
-    card.animate([
-      { transform: "scale(1)" },
-      { transform: "scale(.97)" },
-      { transform: "scale(1)" }
-    ], {
-      duration: 350,
-      easing: "cubic-bezier(.22,1,.36,1)"
+$$(".segmented button").forEach(button => {
+  button.addEventListener("click", () => {
+    $$(".segmented button").forEach(item => {
+      item.classList.remove("selected");
     });
+
+    button.classList.add("selected");
   });
 });
 
+// START APPLICATION
+
+refreshIcons();
+updateBalance();
 updateAmount();
+navigate("home");
