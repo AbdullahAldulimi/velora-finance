@@ -1,1 +1,146 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#171719">
+  <title>Velora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="app">
+
+  <section id="cards" class="screen active">
+    <header>
+      <h1>Cards</h1>
+      <button class="pill">Order a card</button>
+    </header>
+
+    <div class="card-stack">
+      <div class="digital-card yellow">
+        <span>Digital card</span>
+        <span class="card-number">•••• 7642</span>
+        <div class="card-actions">
+          <button>↗</button>
+          <button>▣</button>
+          <button>⚙</button>
+        </div>
+        <div class="card-symbol"></div>
+      </div>
+
+      <div class="digital-card mint">
+        <span>Digital card</span>
+        <span class="card-number">•••• 5123</span>
+        <div class="card-actions">
+          <button>↗</button>
+          <button>▣</button>
+          <button>⚙</button>
+        </div>
+        <div class="card-symbol"></div>
+      </div>
+
+      <div class="digital-card blue">
+        <span>Digital card</span>
+        <span class="card-number">•••• 2492</span>
+        <div class="card-actions">
+          <button>↗</button>
+          <button>▣</button>
+          <button>⚙</button>
+        </div>
+        <div class="card-symbol"></div>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button data-screen="recipients">⠿</button>
+      <button data-screen="recipients">⌂</button>
+      <button class="selected" data-screen="cards">▰</button>
+    </nav>
+  </section>
+
+  <section id="recipients" class="screen">
+    <header>
+      <h1>Recipients</h1>
+      <button class="pill">Add</button>
+    </header>
+
+    <div id="recipient-grid" class="recipient-grid"></div>
+
+    <div class="recipient-sheet">
+      <div class="sheet-tabs">
+        <button>All</button>
+        <button>My accounts</button>
+      </div>
+      <div id="recipient-list"></div>
+    </div>
+  </section>
+
+  <section id="payment" class="screen">
+    <div class="payment-sheet">
+      <div class="payment-tabs">
+        <button class="selected">Send</button>
+        <button>Request</button>
+      </div>
+
+      <p id="recipient-name"></p>
+
+      <div class="amount-area">
+        <h2 id="amount">$0</h2>
+        <p>Demo balance: $7,854.43</p>
+      </div>
+
+      <div class="calculator">
+        <div class="operators">
+          <button data-key="+">+</button>
+          <button data-key="-">−</button>
+          <button data-key="*">×</button>
+          <button data-key="/">÷</button>
+        </div>
+
+        <div class="keypad">
+          <button data-key="1">1</button>
+          <button data-key="2">2</button>
+          <button data-key="3">3</button>
+          <button data-key="4">4</button>
+          <button data-key="5">5</button>
+          <button data-key="6">6</button>
+          <button data-key="7">7</button>
+          <button data-key="8">8</button>
+          <button data-key="9">9</button>
+          <button data-key=".">.</button>
+          <button data-key="0">0</button>
+          <button data-key="delete">⌫</button>
+        </div>
+
+        <button id="send-button">Simulate payment</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="confirmation" class="screen">
+    <div class="confirmation-content">
+      <svg class="checkmark" viewBox="0 0 52 52">
+        <path d="M14 27 L23 36 L40 17"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+      </svg>
+      <h2 id="confirmed-amount">$0</h2>
+      <p>Simulated payment complete</p>
+      <button id="done-button">Done</button>
+    </div>
+  </section>
+
+  <div class="demo-label">DEMO</div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
+
